@@ -1,2 +1,3 @@
 - Prefers app secrets/config (e.g. VPN provider credentials) exposed as configurable Umbrel app settings via the manifest `environment:` section rather than manual `.env` files edited over SSH. Confidence: 0.85
 - Prefers Umbrel's deterministic password pattern (`defaultUsername` + `deterministicPassword: true`, credentials shown in the app popup, e.g. Mosquitto-style with user `umbrel`) over hardcoded default or image-generated temporary passwords. Confidence: 0.8
+- Prefers user-facing copy (Umbrel app store descriptions, release notes, docs) to be detailed and bilingual: English plus Portuguese, clearly sectioned (e.g. 🇬🇧 English / 🇵🇹 Português), falling back to English only when bilingual isn't possible. Confidence: 0.7
