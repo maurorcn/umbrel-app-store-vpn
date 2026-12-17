@@ -83,22 +83,54 @@ environment:
       (ex. 24h). Útil se o servidor escolhido desaparecer.
 category: networking
 name: qBittorrent (VPN)
-version: "5.3.1"
-tagline: qBittorrent protegido por Gluetun com kill switch
+version: "5.3.1-patch.1"
+icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/qbittorrent.png
+tagline: qBittorrent behind Gluetun with kill switch
 description: >-
-  qBittorrent a correr dentro da rede do Gluetun. Todo o tráfego do cliente
-  passa obrigatoriamente pela VPN e, se o túnel cair, o firewall do Gluetun
-  bloqueia tudo (kill switch), por isso o teu IP real nunca é exposto.
+  🇬🇧 English
+
+  qBittorrent running behind Gluetun with a two-layer kill switch. All torrent
+  traffic is forced through a VPN tunnel, and Gluetun's firewall blocks
+  everything if the tunnel drops, so your real IP is never exposed. Downloads
+  are saved to Umbrel's shared Downloads folder.
+
+
+  ⚙️ VPN SETUP: open the app settings in Umbrel (⋯ → Settings) and enter your
+  VPN provider, protocol, credentials/keys, server filters and optional port
+  forwarding. Gluetun stays enabled with the kill switch always on.
+
+
+  Default login: username "umbrel". The password is generated once per install
+  and shown in Umbrel's app credentials popup. Saving new VPN settings restarts
+  the app automatically.
+
+
+  🇵🇹 Português
+
+  qBittorrent a correr atrás do Gluetun com kill switch em duas camadas. Todo
+  o tráfego de torrents é forçado através de um túnel VPN e, se o túnel cair,
+  o firewall do Gluetun bloqueia tudo, por isso o teu IP real nunca é exposto.
+  Os downloads ficam guardados na pasta Downloads partilhada do Umbrel.
 
 
   ⚙️ CONFIGURAÇÃO DA VPN: abre as definições da app no Umbrel (⋯ → Settings)
-  e preenche o fornecedor, tipo de VPN, chaves e servidor. O Gluetun fica
-  sempre ligado com o kill switch ativo; nas definições podes ativar também
-  o port forwarding.
+  e preenche o fornecedor, protocolo, credenciais/chaves, filtros de servidor
+  e port forwarding opcional. O Gluetun fica sempre ligado com o kill switch
+  ativo.
 
 
   Acesso inicial: utilizador "umbrel". A password é gerada uma vez por
-  instalação e aparece na popup de credenciais da app no Umbrel.
+  instalação e aparece na popup de credenciais da app no Umbrel. Guardar novas
+  definições de VPN reinicia a app automaticamente.
+releaseNotes: >-
+  Restored the app icon and rewrote the description in English and Portuguese.
+  Bumped the package version so existing installs receive this update (port
+  8097, VPN settings in Umbrel app settings, deterministic qBittorrent login).
+
+
+  Ícone reposto e descrição reescrita em inglês e português. Versão do pacote
+  atualizada para que instalações existentes recebam esta atualização (port
+  8097, definições de VPN no Umbrel e login determinístico do qBittorrent).
 developer: qBittorrent
 website: https://www.qbittorrent.org/
 dependencies: []
@@ -109,7 +141,6 @@ gallery: []
 path: ""
 defaultUsername: "umbrel"
 deterministicPassword: true
-releaseNotes: ""
 permissions:
   - STORAGE_DOWNLOADS
 submitter: maurorcn
