@@ -2,10 +2,88 @@ manifestVersion: 1
 id: vpn-qbittorrent
 storage:
   dataRoot: data
+environment:
+  - name: TZ
+    services:
+      - gluetun
+      - server
+    default: "Europe/Lisbon"
+    note: Fuso horário da VPN e do qBittorrent.
+  - name: VPN_SERVICE_PROVIDER
+    services:
+      - gluetun
+    note: >-
+      Fornecedor VPN suportado pelo Gluetun (obrigatório). Exemplos: airvpn,
+      mullvad, nordvpn, protonvpn, pia, surfshark. Usa o nome exato do
+      fornecedor no Gluetun.
+  - name: VPN_TYPE
+    services:
+      - gluetun
+    default: "wireguard"
+    options:
+      - "wireguard"
+      - "openvpn"
+    note: >-
+      Protocolo da VPN. WireGuard é recomendado; escolhe openvpn se o
+      fornecedor só fornecer OpenVPN.
+  - name: WIREGUARD_PRIVATE_KEY
+    services:
+      - gluetun
+    note: Chave privada WireGuard do dispositivo criado no painel do fornecedor.
+  - name: WIREGUARD_ADDRESSES
+    services:
+      - gluetun
+    note: Endereço do teu dispositivo WireGuard, por exemplo 10.64.222.21/32.
+  - name: WIREGUARD_PRESHARED_KEY
+    services:
+      - gluetun
+    note: Chave pré-partilhada WireGuard, se o fornecedor fornecer uma.
+  - name: OPENVPN_USER
+    services:
+      - gluetun
+    note: Utilizador OpenVPN (apenas quando VPN_TYPE é openvpn).
+  - name: OPENVPN_PASSWORD
+    services:
+      - gluetun
+    note: Password OpenVPN (apenas quando VPN_TYPE é openvpn).
+  - name: SERVER_COUNTRIES
+    services:
+      - gluetun
+    note: Países preferidos para o servidor, separados por vírgula (ex. Netherlands,Portugal).
+  - name: SERVER_CITIES
+    services:
+      - gluetun
+    note: Cidades preferidas para o servidor, separadas por vírgula (opcional).
+  - name: SERVER_NAMES
+    services:
+      - gluetun
+    note: Nomes de servidores específicos, separados por vírgula (opcional).
+  - name: VPN_PORT_FORWARDING
+    services:
+      - gluetun
+    default: "off"
+    options:
+      - "on"
+      - "off"
+    note: >-
+      Ativa o port forwarding automático do Gluetun para fornecedores que o
+      suportam (ProtonVPN, PIA, Perfect Privacy, Privado). Deixa off para
+      AirVPN e define a porta em FIREWALL_VPN_INPUT_PORTS.
+  - name: FIREWALL_VPN_INPUT_PORTS
+    services:
+      - gluetun
+    note: >-
+      Porta(s) de entrada abertas só dentro da VPN, separadas por vírgula
+      (ex. 16171). Usa a mesma porta nas opções de ligação do qBittorrent.
+  - name: UPDATER_PERIOD
+    services:
+      - gluetun
+    note: >-
+      Período opcional para atualizar a lista de servidores do fornecedor
+      (ex. 24h). Útil se o servidor escolhido desaparecer.
 category: networking
 name: qBittorrent (VPN)
-version: "1.0.0"
-icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/qbittorrent.png
+version: "5.3.1"
 tagline: qBittorrent protegido por Gluetun com kill switch
 description: >-
   qBittorrent a correr dentro da rede do Gluetun. Todo o tráfego do cliente
@@ -13,26 +91,26 @@ description: >-
   bloqueia tudo (kill switch), por isso o teu IP real nunca é exposto.
 
 
-  ⚠️ ANTES DE INSTALAR: cria o ficheiro com as credenciais da VPN em
-  ~/umbrel/app-data/vpn-qbittorrent/gluetun.env (ver README da store).
+  ⚙️ CONFIGURAÇÃO DA VPN: abre as definições da app no Umbrel (⋯ → Settings)
+  e preenche o fornecedor, tipo de VPN, chaves e servidor. O Gluetun fica
+  sempre ligado com o kill switch ativo; nas definições podes ativar também
+  o port forwarding.
 
 
-  Utilizador: admin. A password temporária aparece nos logs do contentor
-  qbittorrent na primeira execução.
-developer: qBittorrent + Gluetun
+  Acesso inicial: utilizador "umbrel". A password é gerada uma vez por
+  instalação e aparece na popup de credenciais da app no Umbrel.
+developer: qBittorrent
 website: https://www.qbittorrent.org/
 dependencies: []
-repo: https://github.com/CHANGE-ME/umbrel-vpn-store
-support: https://github.com/CHANGE-ME/umbrel-vpn-store/issues
-port: 8080
+repo: https://github.com/maurorcn/umbrel-app-store-vpn
+support: https://github.com/maurorcn/umbrel-app-store-vpn/issues
+port: 8097
 gallery: []
 path: ""
-defaultUsername: "admin"
-defaultPassword: ""
-torOnly: false
-releaseNotes: >-
-  Primeira versão: qBittorrent atrás do Gluetun com kill switch.
+defaultUsername: "umbrel"
+deterministicPassword: true
+releaseNotes: ""
 permissions:
   - STORAGE_DOWNLOADS
-submitter: Eu
-submission: https://github.com/CHANGE-ME/umbrel-vpn-store
+submitter: maurorcn
+submission: https://github.com/maurorcn/umbrel-app-store-vpn

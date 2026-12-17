@@ -1,0 +1,55 @@
+python3 - <<'PY'
+import base64
+import hashlib
+import os
+import pathlib
+import secrets
+
+password = os.environ.get("APP_PASSWORD", "")
+if not password:
+    raise SystemExit(0)
+
+uid = int(os.environ.get("PUID", "1000"))
+gid = int(os.environ.get("PGID", "1000"))
+
+conf = pathlib.Path("/config/config/qBittorrent.conf")
+conf.parent.mkdir(parents=True, exist_ok=True)
+
+salt = secrets.token_bytes(16)
+key = hashlib.pbkdf2_hmac("sha512", password.encode(), salt, 100000, dklen=64)
+encoded = base64.b64encode(salt).decode() + ":" + base64.b64encode(key).decode()
+
+lines = conf.read_text(encoding="utf-8").splitlines() if conf.exists() else []
+
+
+def set_webui(key, value):
+    header = "[WebUI]"
+    try:
+        start = lines.index(header) + 1
+    except ValueError:
+        if lines and lines[-1] != "":
+            lines.append("")
+        lines.append(header)
+        start = len(lines)
+    end = len(lines)
+    for i in range(start, len(lines)):
+        if lines[i].startswith("[") and lines[i].endswith("]"):
+            end = i
+            break
+    replacement = key + "=" + value
+    for i in range(start, end):
+        if lines[i].startswith(key + "="):
+            lines[i] = replacement
+            return
+    lines.insert(end, replacement)
+
+
+set_webui("Username", "umbrel")
+set_webui("Password_PBKDF2", '"@ByteArray(' + encoded + ')"')
+set_webui("HostHeaderValidation", "false")
+
+conf.write_text("\n".join(lines) + "\n", encoding="utf-8")
+os.chmod(conf, 0o600)
+os.chown(conf.parent, uid, gid)
+os.chown(conf, uid, gid)
+PY
